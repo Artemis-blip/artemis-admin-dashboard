@@ -10,286 +10,148 @@
 
 <style>
 :root {
-  --bg: #08090c;
-  --panel: #111319;
-  --panel2: #171a21;
-  --border: #292d37;
-  --red: #dc2638;
-  --red2: #ff4052;
-  --silver: #d9dce4;
-  --muted: #858b99;
-  --green: #37d996;
-  --white: #ffffff;
+  --bg: #08090d;
+  --panel: #11141c;
+  --panel2: #171b25;
+  --red: #e63950;
+  --red2: #9d2338;
+  --text: #f5f5f7;
+  --muted: #9299a8;
+  --border: #292e3b;
+  --green: #27c58a;
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
+  margin: 0;
   background: var(--bg);
-  color: var(--silver);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: Arial, sans-serif;
   min-height: 100vh;
 }
 
-button, input, select {
-  font: inherit;
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--red);
+}
+
+#connectionStatus {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+h2, h3 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+input, select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  margin: 7px 0 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--red);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 button {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-weight: bold;
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+
+button.danger {
+  background: #a92338;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* LOGIN */
-
-.login-wrap {
-  min-height: 100vh;
+.nav {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  background:
-    radial-gradient(circle at top, #351018 0%, transparent 45%),
-    var(--bg);
-}
-
-.login-card {
-  width: 100%;
-  max-width: 410px;
-  background: var(--panel);
-  border: 1px solid #49212a;
-  border-radius: 18px;
-  padding: 30px;
-  box-shadow: 0 20px 70px #0009;
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--white);
-}
-
-.logo span {
-  color: var(--red2);
-}
-
-.login-subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-top: 7px;
-  margin-bottom: 28px;
-}
-
-.field {
-  margin-bottom: 17px;
-}
-
-.field label {
-  display: block;
-  color: var(--silver);
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.field input,
-.field select,
-.search-input {
-  width: 100%;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: #090b10;
-  color: var(--white);
-  outline: none;
-}
-
-.field input:focus,
-.field select:focus,
-.search-input:focus {
-  border-color: var(--red);
-}
-
-.primary-btn {
-  background: linear-gradient(135deg, var(--red), #8d1020);
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 13px 18px;
-  font-weight: 800;
-  width: 100%;
-  transition: .2s;
-}
-
-.primary-btn:hover {
-  filter: brightness(1.15);
-}
-
-.primary-btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.notice {
-  padding: 11px;
-  border-radius: 8px;
-  font-size: 12px;
-  margin-top: 14px;
-  background: #20232b;
-  color: var(--silver);
-}
-
-.notice.error {
-  background: #35151b;
-  color: #ff8792;
-}
-
-.notice.success {
-  background: #102a22;
-  color: var(--green);
-}
-
-/* DASHBOARD LAYOUT */
-
-.dashboard {
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 245px;
-  background: #0e1015;
-  border-right: 1px solid var(--border);
-  position: fixed;
-  inset: 0 auto 0 0;
-  padding: 24px 16px;
-  z-index: 20;
-  transition: transform .25s;
-}
-
-.sidebar-brand {
-  padding: 5px 10px 25px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 20px;
-}
-
-.sidebar-brand .logo {
-  font-size: 22px;
-}
-
-.sidebar-brand small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 7px;
-}
-
-.online {
-  color: var(--green);
-  font-size: 11px;
-  margin-top: 13px;
-}
-
-.nav-label {
-  color: #656b78;
-  font-size: 10px;
-  letter-spacing: 2px;
-  padding: 10px;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 5px 0 15px;
+  margin-bottom: 10px;
 }
 
 .nav button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 12px;
-  margin: 4px 0;
-  color: #aeb3bf;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  text-align: left;
-  font-size: 13px;
-}
-
-.nav button:hover,
-.nav button.active {
-  color: white;
-  background: #291218;
-  border-color: #61212d;
-}
-
-.nav button.active {
-  box-shadow: inset 3px 0 var(--red2);
-}
-
-.sidebar-footer {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  color: #747a87;
-  font-size: 11px;
-}
-
-.main {
-  margin-left: 245px;
-  padding: 25px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 28px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar h1 {
-  color: white;
-  font-size: 22px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.admin-email {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.small-btn {
-  border: 1px solid var(--border);
-  color: var(--silver);
+  white-space: nowrap;
   background: var(--panel2);
-  border-radius: 8px;
-  padding: 10px 13px;
-  font-size: 11px;
+  border: 1px solid var(--border);
 }
 
-.small-btn:hover {
+.nav button.active {
+  background: var(--red);
   border-color: var(--red);
-  color: white;
 }
-
-.menu-btn {
-  display: none;
-}
-
-/* PAGE CONTENT */
 
 .page {
   display: none;
@@ -299,1079 +161,829 @@ button {
   display: block;
 }
 
-.welcome-card {
-  padding: 25px;
-  border-radius: 15px;
-  border: 1px solid #54202b;
-  background:
-    radial-gradient(circle at right, #49131e 0%, transparent 55%),
-    linear-gradient(120deg, #171219, #101218);
-  margin-bottom: 22px;
-}
-
-.welcome-card h2 {
-  color: white;
-  font-size: 23px;
-  margin-bottom: 9px;
-}
-
-.welcome-card p {
-  color: #a7aab4;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.welcome-tag {
-  display: inline-block;
-  color: #ff8490;
-  background: #39141c;
-  border: 1px solid #662431;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 10px;
-  margin-bottom: 15px;
-  letter-spacing: 1px;
-}
-
-.stats-grid {
+.stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.stat-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 19px;
-}
-
-.stat-card small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat-card strong {
-  display: block;
-  color: white;
-  font-size: 27px;
-  margin-top: 10px;
-}
-
-.stat-card.red {
-  border-color: #62212d;
-}
-
-.stat-card.red strong {
-  color: var(--red2);
-}
-
-.section-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
-.section-heading h3 {
-  color: white;
-  font-size: 15px;
+.stat {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 12px;
 }
 
-.section-heading p {
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.stat small {
   color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
 }
 
-/* TABLES */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
 .table-wrap {
-  width: 100%;
   overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 580px;
+  min-width: 600px;
+  font-size: 13px;
 }
 
-th {
-  color: #9298a5;
-  font-size: 10px;
+th, td {
   text-align: left;
   padding: 13px 10px;
   border-bottom: 1px solid var(--border);
-  white-space: nowrap;
 }
 
-td {
-  color: #c9ccd5;
-  font-size: 11px;
-  padding: 14px 10px;
-  border-bottom: 1px solid #222630;
-}
-
-.empty {
-  text-align: center;
+th {
   color: var(--muted);
-  padding: 25px;
+  font-weight: 600;
 }
 
-.badge {
-  display: inline-block;
-  background: #302b1c;
-  color: #eacb75;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 10px;
+.notice {
+  padding: 12px;
+  border-radius: 9px;
+  margin: 12px 0;
+  font-size: 13px;
 }
 
-.badge.green {
-  background: #102c23;
-  color: var(--green);
+.notice.error {
+  background: #421b25;
+  color: #ff9aaa;
 }
 
-.badge.red {
-  background: #35151c;
-  color: #ff7b89;
+.notice.success {
+  background: #12382c;
+  color: #8ce8c1;
 }
 
-/* GENERATE KEY */
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+.notice.info {
+  background: #17283e;
+  color: #a9d1ff;
 }
 
-.generated-box {
-  margin-top: 18px;
-  padding: 18px;
-  background: #171c19;
-  border: 1px solid #276447;
-  border-radius: 10px;
-}
-
-.generated-box small {
-  color: var(--green);
-  font-size: 10px;
-}
-
-.key-value {
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+.key-output {
+  padding: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--red);
+  border-radius: 9px;
   overflow-wrap: anywhere;
+  font-weight: bold;
   margin: 12px 0;
 }
 
-.key-actions {
-  display: flex;
-  gap: 10px;
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
-/* MOBILE */
-
-@media(max-width: 850px) {
-  .sidebar {
-    transform: translateX(-100%);
+@media (max-width: 520px) {
+  .container {
+    padding: 12px;
   }
 
-  .sidebar.open {
-    transform: translateX(0);
+  .panel {
+    padding: 15px;
   }
 
-  .main {
-    margin-left: 0;
-    padding: 17px;
-  }
-
-  .menu-btn {
-    display: inline-block;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 520px) {
-  .topbar h1 {
-    font-size: 17px;
-  }
-
-  .admin-email {
-    display: none;
-  }
-
-  .form-grid {
+  .grid2 {
     grid-template-columns: 1fr;
-  }
-
-  .welcome-card h2 {
-    font-size: 19px;
-  }
-
-  .stat-card {
-    padding: 14px;
-  }
-
-  .stat-card strong {
-    font-size: 23px;
-  }
-
-  .section-card {
-    padding: 14px;
   }
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<!-- LOGIN PANEL -->
+<header>
+  <div class="brand">AL <span>ARTEMIS</span></div>
+  <div id="connectionStatus">Connecting...</div>
+</header>
 
-<div id="loginPanel" class="login-wrap">
-  <div class="login-card">
-    <div class="logo">ARTEMIS<span>.</span></div>
-    <div class="login-subtitle">SKIN TOOL V2 · ADMIN ACCESS</div>
+<section id="loginPanel" class="panel">
+  <h2>Admin Login</h2>
+  <p class="subtitle">Welcome to the ARTEMIS management dashboard.</p>
 
-    <form id="loginForm">
-      <div class="field">
-        <label>ADMIN EMAIL</label>
-        <input id="email" type="email"
-          placeholder="Enter admin email" required>
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input id="email" type="email" placeholder="Admin email" required>
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password" required>
+
+    <button id="loginBtn" type="submit">Login to Dashboard</button>
+  </form>
+
+  <div id="loginMsg" class="notice hidden"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="panel">
+    <div class="grid2">
+      <div>
+        <h3>Admin Dashboard</h3>
+        <p class="subtitle" id="adminEmail"></p>
       </div>
-
-      <div class="field">
-        <label>PASSWORD</label>
-        <input id="password" type="password"
-          placeholder="Enter password" required>
+      <div style="text-align:right">
+        <button id="logoutBtn" class="secondary">Logout</button>
       </div>
-
-      <button id="loginBtn" class="primary-btn" type="submit">
-        ACCESS DASHBOARD
-      </button>
-    </form>
-
-    <div id="loginMsg" class="notice hidden"></div>
+    </div>
   </div>
-</div>
 
-<!-- MAIN DASHBOARD -->
+  <nav class="nav">
+    <button class="active" data-page="overview">Overview</button>
+    <button data-page="generate">Generate Key</button>
+    <button data-page="keys">My Keys</button>
+    <button data-page="revoke">Revoke Keys</button>
+    <button data-page="skins">Skin Catalogue</button>
+  </nav>
 
-<div id="dashboard" class="dashboard hidden">
+  <main id="dashboardPages">
+  <!-- OVERVIEW -->
+<section id="page-overview" class="page active">
+  <div class="panel">
+    <h2>Dashboard Overview</h2>
+    <p class="subtitle">Monitor your Artemis activation keys.</p>
 
-  <!-- SIDEBAR -->
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-brand">
-      <div class="logo">ARTEMIS<span>.</span></div>
-      <small>SKIN TOOL V2</small>
-      <div class="online">● SYSTEM ONLINE</div>
+    <div class="stats">
+      <div class="stat">
+        <small>Total Keys</small>
+        <strong id="total">0</strong>
+      </div>
+      <div class="stat">
+        <small>Active Keys</small>
+        <strong id="active">0</strong>
+      </div>
+      <div class="stat">
+        <small>Unused Keys</small>
+        <strong id="unused">0</strong>
+      </div>
+      <div class="stat">
+        <small>Revoked Keys</small>
+        <strong id="revoked">0</strong>
+      </div>
     </div>
 
-    <div class="nav-label">MAIN MENU</div>
+    <button id="refreshBtn" class="secondary">Refresh Statistics</button>
+  </div>
+</section>
 
-    <nav class="nav">
-      <button class="active" data-page="overview">
-        ◈ Overview
-      </button>
+<!-- GENERATE KEY -->
+<section id="page-generate" class="page">
+  <div class="panel">
+    <h2>Generate Activation Key</h2>
+    <p class="subtitle">Create an ordinary or skin-linked activation key.</p>
 
-      <button data-page="generate">
-        ✚ Generate Key
-      </button>
+    <label>Key Duration</label>
+    <select id="duration">
+      <option value="1">1 Day</option>
+      <option value="3">3 Days</option>
+      <option value="7">7 Days</option>
+      <option value="14">14 Days</option>
+      <option value="30">30 Days</option>
+      <option value="90">90 Days</option>
+      <option value="365">365 Days</option>
+    </select>
 
-      <button data-page="mykeys">
-        ▤ My Keys
-      </button>
+    <label>Key Type</label>
+    <select id="game">
+      <option value="">Ordinary Timer Key (V1)</option>
+      <option value="free-fire">Free Fire Skin Key (V2)</option>
+      <option value="free-fire-max">Free Fire MAX Skin Key (V2)</option>
+    </select>
 
-      <button data-page="revoke">
-        ⊗ Revoke Keys
-      </button>
+    <label>Select Skin</label>
+    <select id="skin">
+      <option value="">Select a skin</option>
+    </select>
 
-      <button data-page="catalogue">
-        ◫ Skin Catalogue
-      </button>
-    </nav>
+    <button id="generateBtn">Generate Key</button>
 
-    <div class="sidebar-footer">
-      ARTEMIS ADMIN PANEL<br>
-      Secure Management System
+    <div id="generateMsg" class="notice hidden"></div>
+
+    <div id="generated" class="hidden">
+      <h3>Generated Key</h3>
+      <div id="keyValue" class="key-output"></div>
+      <button id="copyBtn" class="secondary">Copy Key</button>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <!-- MAIN CONTENT -->
+<!-- MY KEYS -->
+<section id="page-keys" class="page">
+  <div class="panel">
+    <h2>My Activation Keys</h2>
 
-  <main class="main">
+    <label>Search Keys</label>
+    <input id="keySearch" type="text" placeholder="Search by device or ID...">
 
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button id="menuBtn" class="small-btn menu-btn">☰</button>
-        <h1 id="pageTitle">Overview</h1>
-      </div>
+    <label>Filter Status</label>
+    <select id="keyFilter">
+      <option value="all">All Keys</option>
+      <option value="active">Active</option>
+      <option value="unused">Unused</option>
+      <option value="expired">Expired</option>
+      <option value="revoked">Revoked</option>
+    </select>
 
-      <div class="top-actions">
-        <span id="adminEmail" class="admin-email"></span>
-        <button id="refreshBtn" class="small-btn">↻ Refresh</button>
-        <button id="logoutBtn" class="small-btn">Logout</button>
-      </div>
-    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Duration</th>
+            <th>Created</th>
+            <th>Activated</th>
+            <th>Expires</th>
+            <th>Device</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="keysBody">
+          <tr><td colspan="6">Loading keys...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-    <!-- OVERVIEW -->
+<!-- REVOKE KEYS -->
+<section id="page-revoke" class="page">
+  <div class="panel">
+    <h2>Revoke Activation Keys</h2>
+    <p class="subtitle">Revoked keys will no longer be accepted by the verification system.</p>
 
-    <section id="page-overview" class="page active">
+    <div id="revokeMsg" class="notice hidden"></div>
 
-      <div class="welcome-card">
-        <span class="welcome-tag">ARTEMIS CONTROL CENTER</span>
-        <h2>Welcome to Artemis Admin</h2>
-        <p>
-          Manage activation keys, monitor usage and control
-          your online Free Fire skin catalogue from one place.
-        </p>
-      </div>
+    <button id="refreshRevokeBtn" class="secondary">Refresh Keys</button>
 
-      <div class="stats-grid">
-        <div class="stat-card red">
-          <small>TOTAL KEYS</small>
-          <strong id="total">0</strong>
-        </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Duration</th>
+            <th>Created</th>
+            <th>Status</th>
+            <th>Device</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="revokeKeysBody">
+          <tr><td colspan="5">Loading keys...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-        <div class="stat-card">
-          <small>ACTIVE KEYS</small>
-          <strong id="active">0</strong>
-        </div>
+<!-- SKIN CATALOGUE -->
+<section id="page-skins" class="page">
+  <div class="panel">
+    <h2>Skin Catalogue</h2>
+    <p class="subtitle">Manage and view available skin entries.</p>
 
-        <div class="stat-card">
-          <small>UNUSED KEYS</small>
-          <strong id="unused">0</strong>
-        </div>
+    <div id="skinsMsg" class="notice hidden"></div>
 
-        <div class="stat-card">
-          <small>REVOKED KEYS</small>
-          <strong id="revoked">0</strong>
-        </div>
-      </div>
+    <button id="refreshSkinsBtn" class="secondary">Refresh Catalogue</button>
 
-      <div class="section-card">
-        <div class="section-heading">
-          <div>
-            <h3>Recent Activations</h3>
-            <p>Latest key activity</p>
-          </div>
-        </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Skin Name</th>
+            <th>Game</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="skinsBody">
+          <tr><td colspan="4">Loading skins...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>DURATION</th>
-                <th>CREATED</th>
-                <th>ACTIVATED</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="recentBody">
-              <tr>
-                <td colspan="4" class="empty">Loading...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+</main>
 
-    <!-- GENERATE KEY -->
+<footer>
+  AL ARTEMIS × SHINOBI STORE
+  <br>
+  ARTEMIS ADMIN PANEL
+</footer>
 
-    <section id="page-generate" class="page">
-      <div class="section-card">
-        <div class="section-heading">
-          <div>
-            <h3>Generate Activation Key</h3>
-            <p>Create a new key for your users.</p>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label>KEY DURATION</label>
-            <select id="duration">
-              <option value="1">1 Day</option>
-              <option value="3">3 Days</option>
-              <option value="7" selected>7 Days</option>
-              <option value="30">30 Days</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>GAME</label>
-            <select id="gameSelect">
-              <option value="free-fire">Free Fire</option>
-              <option value="free-fire-max">Free Fire MAX</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>SKIN PACKAGE</label>
-          <select id="skinSelect">
-            <option value="">Ordinary timer key — no skin</option>
-          </select>
-        </div>
-
-        <button id="generateBtn" class="primary-btn">
-          GENERATE NEW KEY
-        </button>
-
-        <div id="generateMsg" class="notice hidden"></div>
-
-        <div id="generated" class="generated-box hidden">
-          <small>KEY GENERATED SUCCESSFULLY</small>
-          <div id="keyValue" class="key-value"></div>
-          <div class="key-actions">
-            <button id="copyBtn" class="small-btn">Copy Key</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MY KEYS -->
-
-    <section id="page-mykeys" class="page">
-      <div class="section-card">
-        <div class="section-heading">
-          <div>
-            <h3>My Activation Keys</h3>
-            <p>View and search generated keys.</p>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label>SEARCH KEYS</label>
-            <input id="keySearch" class="search-input"
-              placeholder="Search device or duration...">
-          </div>
-
-          <div class="field">
-            <label>FILTER BY STATUS</label>
-            <select id="statusFilter">
-              <option value="all">All Statuses</option>
-              <option value="Active">Active</option>
-              <option value="Unused">Unused</option>
-              <option value="Expired">Expired</option>
-              <option value="Revoked">Revoked</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>DURATION</th>
-                <th>CREATED</th>
-                <th>ACTIVATED</th>
-                <th>EXPIRES</th>
-                <th>DEVICE</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="keysBody">
-              <tr>
-                <td colspan="6" class="empty">Loading...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVOKE KEYS -->
-
-    <section id="page-revoke" class="page">
-      <div class="section-card">
-        <div class="section-heading">
-          <div>
-            <h3>Revoke Keys</h3>
-            <p>Key revocation controls.</p>
-          </div>
-        </div>
-
-        <p style="color:var(--muted);font-size:12px;line-height:1.7">
-          This section is reserved for the secure key-revocation
-          workflow. No key will be changed from this placeholder.
-        </p>
-      </div>
-    </section>
-
-    <!-- SKIN CATALOGUE -->
-
-    <section id="page-catalogue" class="page">
-      <div class="section-card">
-        <div class="section-heading">
-          <div>
-            <h3>Online Skin Catalogue</h3>
-            <p>Separate catalogues for Free Fire and Free Fire MAX.</p>
-          </div>
-
-          <button id="catalogueRefresh" class="small-btn">
-            ↻ Refresh
-          </button>
-        </div>
-
-        <div class="field">
-          <label>SELECT GAME</label>
-          <select id="catalogueGame">
-            <option value="all">All Games</option>
-            <option value="free-fire">Free Fire</option>
-            <option value="free-fire-max">Free Fire MAX</option>
-          </select>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>SKIN NAME</th>
-                <th>GAME</th>
-                <th>DESCRIPTION</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="skinsBody">
-              <tr>
-                <td colspan="4" class="empty">Loading catalogue...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
 </div>
 
 <script>
-const SUPABASE_URL="https://hwoavelybxfvvnjzojvd.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_bIfO5Z2rQiaXqT54RPmAPA_XySM9esc";
+const SUPABASE_URL = "https://hwoavelybxfnvznzjivd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_bIfO5Z2rQiaXqT54RPmAPA_XySM9esc";
 
-const sb=window.supabase.createClient(
+const sb = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let allKeys=[];
-let allSkins=[];
+let allKeys = [];
+let allSkins = [];
+let latestKey = "";
 
-/* NOTIFICATIONS */
+function notice(id, message, type = "info") {
+  const el = $(id);
+  if (!el) return;
 
-function showMessage(id,text,type){
-  const el=$(id);
-  el.textContent=text;
-  el.className="notice "+(type||"");
+  el.textContent = message;
+  el.className = "notice " + type;
+  el.classList.remove("hidden");
 }
 
-function hide(id){
-  $(id).classList.add("hidden");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function show(id){
-  $(id).classList.remove("hidden");
-}
+function keyStatus(key) {
+  if (key.revoked_at) return "Revoked";
 
-/* SECURITY AND FORMATTING */
+  if (key.expires_at && new Date(key.expires_at) <= new Date()) {
+    return "Expired";
+  }
 
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-function date(value){
-  return value
-    ?new Date(value).toLocaleString()
-    :"—";
-}
-
-function keyStatus(k){
-  if(k.revoked_at)return "Revoked";
-
-  if(
-    k.expires_at &&
-    new Date(k.expires_at)<=new Date()
-  )return "Expired";
-
-  if(k.activated_at)return "Active";
+  if (key.activated_at) return "Active";
 
   return "Unused";
 }
 
-function statusBadge(status){
-  const cls=
-    status==="Active"?"green":
-    status==="Revoked"||status==="Expired"?"red":
-    "";
+function formatDate(value) {
+  if (!value) return "—";
 
-  return `<span class="badge ${cls}">
-    ${escapeHTML(status)}
-  </span>`;
+  const date = new Date(value);
+
+  return Number.isNaN(date.getTime())
+    ? "—"
+    : date.toLocaleString();
 }
 
-/* PAGE NAVIGATION */
-
-function navigate(page){
-  document.querySelectorAll(".page").forEach(p=>{
-    p.classList.remove("active");
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === "page-" + name);
   });
 
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.remove("active");
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === name
+    );
   });
 
-  $("page-"+page).classList.add("active");
-
-  document.querySelector(
-    `[data-page="${page}"]`
-  ).classList.add("active");
-
-  $("pageTitle").textContent={
-    overview:"Overview",
-    generate:"Generate Key",
-    mykeys:"My Keys",
-    revoke:"Revoke Keys",
-    catalogue:"Skin Catalogue"
-  }[page];
-
-  $("sidebar").classList.remove("open");
-
-  if(page==="mykeys")renderKeys();
-  if(page==="catalogue")renderSkins();
+  if (name === "revoke") renderRevokeKeys();
+  if (name === "keys") renderMyKeys();
+  if (name === "skins") loadSkins();
 }
 
-document.querySelectorAll(".nav button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    navigate(btn.dataset.page);
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
   });
 });
 
-$("menuBtn").onclick=()=>{
-  $("sidebar").classList.toggle("open");
-};
+async function showSession(session) {
+  const loggedIn = Boolean(session);
 
-/* LOAD ACTIVATION KEYS */
+  $("loginPanel").classList.toggle("hidden", loggedIn);
+  $("dashboard").classList.toggle("hidden", !loggedIn);
 
-async function loadKeys(){
-  $("keysBody").innerHTML=
-    '<tr><td colspan="6" class="empty">Loading...</td></tr>';
+  if (!loggedIn) return;
 
-  $("recentBody").innerHTML=
-    '<tr><td colspan="4" class="empty">Loading...</td></tr>';
+  $("adminEmail").textContent = session.user.email || "Admin";
 
-  const {data,error}=await sb.functions.invoke("list-keys");
+  await loadKeys();
+  await loadSkins();
+}
 
-  if(error){
-    const msg="Could not load keys: "+error.message;
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    $("keysBody").innerHTML=
-      `<tr><td colspan="6" class="empty">
-        ${escapeHTML(msg)}
-      </td></tr>`;
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-    $("recentBody").innerHTML=
-      `<tr><td colspan="4" class="empty">
-        ${escapeHTML(msg)}
-      </td></tr>`;
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing in...";
 
+  const { data, error } = await sb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $("loginBtn").disabled = false;
+  $("loginBtn").textContent = "Login to Dashboard";
+
+  if (error) {
+    notice("loginMsg", error.message, "error");
     return;
   }
 
-  const d=data?.data||data||{};
+  await showSession(data.session);
+});
 
-  allKeys=
-    Array.isArray(d.keys)?d.keys:
-    Array.isArray(d.records)?d.records:
-    [];
-
-  const stats=d.stats||{};
-
-  $("total").textContent=
-    stats.total??allKeys.length;
-
-  $("active").textContent=
-    stats.active??
-    allKeys.filter(k=>keyStatus(k)==="Active").length;
-
-  $("unused").textContent=
-    stats.unused??
-    allKeys.filter(k=>keyStatus(k)==="Unused").length;
-
-  $("revoked").textContent=
-    stats.revoked??
-    allKeys.filter(k=>keyStatus(k)==="Revoked").length;
-
-  renderKeys();
-
-  $("recentBody").innerHTML=
-    allKeys.slice(0,5).map(k=>`
-      <tr>
-        <td>${Number(k.duration_days)||"—"} day(s)</td>
-        <td>${date(k.created_at)}</td>
-        <td>${date(k.activated_at)}</td>
-        <td>${statusBadge(keyStatus(k))}</td>
-      </tr>
-    `).join("")||
-    '<tr><td colspan="4" class="empty">No records found.</td></tr>';
-}
-
-/* DISPLAY AND FILTER KEYS */
-
-function renderKeys(){
-  const search=$("keySearch").value.toLowerCase();
-  const filter=$("statusFilter").value;
-
-  const filtered=allKeys.filter(k=>{
-    const status=keyStatus(k);
-
-    const text=[
-      k.duration_days,
-      k.device_id,
-      k.created_at
-    ].join(" ").toLowerCase();
-
-    return text.includes(search)&&
-      (filter==="all"||status===filter);
-  });
-
-  $("keysBody").innerHTML=
-    filtered.map(k=>`
-      <tr>
-        <td>${Number(k.duration_days)||"—"} day(s)</td>
-        <td>${date(k.created_at)}</td>
-        <td>${date(k.activated_at)}</td>
-        <td>${date(k.expires_at)}</td>
-        <td>${escapeHTML(
-          (k.device_id||"—").toString().slice(0,22)
-        )}</td>
-        <td>${statusBadge(keyStatus(k))}</td>
-      </tr>
-    `).join("")||
-    '<tr><td colspan="6" class="empty">No matching keys.</td></tr>';
-}
-
-$("keySearch").addEventListener("input",renderKeys);
-
-$("statusFilter").addEventListener(
-  "change",
-  renderKeys
-);
-
-/* LOAD ONLINE SKIN CATALOGUE */
-
-async function loadSkins(){
-  $("skinsBody").innerHTML=
-    '<tr><td colspan="4" class="empty">Loading catalogue...</td></tr>';
-
-  const {data,error}=await sb
-    .from("skins")
-    .select("id,name,game,description,is_active")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    $("skinsBody").innerHTML=
-      `<tr><td colspan="4" class="empty">
-        ${escapeHTML(error.message)}
-      </td></tr>`;
-
-    $("skinSelect").innerHTML=
-      '<option value="">Could not load skins</option>';
-
-    return;
-  }
-
-  allSkins=data||[];
-
-  updateSkinOptions();
-  renderSkins();
-}
-
-/* SKIN SELECTION */
-
-function updateSkinOptions(){
-  const game=$("gameSelect").value;
-  const select=$("skinSelect");
-
-  select.innerHTML=
-    '<option value="">Ordinary timer key — no skin</option>';
-
-  const skins=allSkins.filter(s=>
-    s.is_active&&s.game===game
-  );
-
-  skins.forEach(s=>{
-    const option=document.createElement("option");
-
-    option.value=s.id;
-    option.textContent=s.name;
-
-    select.appendChild(option);
-  });
-}
-
-$("gameSelect").addEventListener(
-  "change",
-  updateSkinOptions
-);
-
-/* RENDER SKIN CATALOGUE */
-
-function renderSkins(){
-  const game=$("catalogueGame").value;
-
-  const skins=allSkins.filter(s=>
-    game==="all"||s.game===game
-  );
-
-  $("skinsBody").innerHTML=
-    skins.map(s=>`
-      <tr>
-        <td>${escapeHTML(s.name)}</td>
-        <td>${s.game==="free-fire-max"
-          ?"Free Fire MAX"
-          :"Free Fire"}</td>
-        <td>${escapeHTML(s.description||"—")}</td>
-        <td>${s.is_active
-          ?'<span class="badge green">Active</span>'
-          :'<span class="badge red">Inactive</span>'}</td>
-      </tr>
-    `).join("")||
-    '<tr><td colspan="4" class="empty">No skins in this catalogue.</td></tr>';
-}
-
-$("catalogueGame").addEventListener(
-  "change",
-  renderSkins
-);
-
-$("catalogueRefresh").onclick=loadSkins;
-
-/* REFRESH DASHBOARD */
-
-async function refreshAll(){
-  await Promise.all([
-    loadKeys(),
-    loadSkins()
-  ]);
-}
-
-$("refreshBtn").onclick=refreshAll;
-
-/* ADMIN LOGIN */
-
-$("loginForm").addEventListener(
-  "submit",
-  async e=>{
-    e.preventDefault();
-
-    $("loginBtn").disabled=true;
-
-    try{
-      const {data,error}=await sb.auth.signInWithPassword({
-        email:$("email").value,
-        password:$("password").value
-      });
-
-      if(error){
-        showMessage(
-          "loginMsg",
-          error.message,
-          "error"
-        );
-      }else{
-        hide("loginPanel");
-        show("dashboard");
-
-        $("adminEmail").textContent=
-          data.user.email||"Administrator";
-
-        await refreshAll();
-      }
-
-    }catch(error){
-      showMessage(
-        "loginMsg",
-        error.message||"Login failed. Check your connection.",
-        "error"
-      );
-
-    }finally{
-      $("loginBtn").disabled=false;
-    }
-  }
-);
-
-/* RESTORE EXISTING SESSION */
-
-async function restoreSession(){
-  const {data,error}=await sb.auth.getSession();
-
-  if(error)return;
-
-  if(data.session){
-    hide("loginPanel");
-    show("dashboard");
-
-    $("adminEmail").textContent=
-      data.session.user.email||"Administrator";
-
-    await refreshAll();
-  }
-}
-
-/* LOGOUT */
-
-$("logoutBtn").onclick=async()=>{
+$("logoutBtn").addEventListener("click", async () => {
   await sb.auth.signOut();
 
-  show("loginPanel");
-  hide("dashboard");
-};
+  allKeys = [];
+  allSkins = [];
 
-/* GENERATE NEW KEY */
+  await showSession(null);
+});
 
-$("generateBtn").onclick=async()=>{
-  const btn=$("generateBtn");
+sb.auth.onAuthStateChange((_event, session) => {
+  showSession(session);
+});
 
-  btn.disabled=true;
+async function loadKeys() {
+  const { data, error } = await sb.functions.invoke("list-keys");
 
-  hide("generated");
-  hide("generateMsg");
+  if (error) {
+    notice("revokeMsg", error.message, "error");
+    return;
+  }
 
-  try{
-    const skinId=$("skinSelect").value;
+  const result = data?.data || data || {};
 
-    const body={
-      durationDays:Number($("duration").value)
-    };
-
-    if(skinId){
-      body.skinId=skinId;
-    }
-
-    const {data,error}=await sb.functions.invoke(
-      "generate-key",
-      {body}
+  if (result.success === false) {
+    notice(
+      "revokeMsg",
+      result.message || "Could not load keys.",
+      "error"
     );
+    return;
+  }
 
-    if(error){
-      throw new Error(
-        error.message||"Key generation request failed."
-      );
-    }
+  allKeys = Array.isArray(result.keys) ? result.keys : [];
 
-    const result=data?.data||data||{};
+  const stats = result.stats || {};
 
-    const key=
-      result.key||
-      result.activationKey;
+  $("total").textContent = stats.total ?? allKeys.length;
+  $("active").textContent = stats.active ?? 0;
+  $("unused").textContent = stats.unused ?? 0;
+  $("revoked").textContent = stats.revoked ?? 0;
 
-    if(!result.success||!key){
-      throw new Error(
-        result.error||
-        result.message||
-        "No key returned."
-      );
-    }
+  renderMyKeys();
+  renderRevokeKeys();
+}
 
-    $("keyValue").textContent=key;
+function renderMyKeys() {
+  const body = $("keysBody");
+  if (!body) return;
 
-    show("generated");
+  const search = ($("keySearch").value || "").toLowerCase();
+  const filter = $("keyFilter").value || "all";
 
-    showMessage(
-      "generateMsg",
-      skinId
-        ?"Skin-specific key generated successfully."
-        :"Ordinary timer key generated successfully.",
-      "success"
-    );
+  const filtered = allKeys.filter(key => {
+    const status = keyStatus(key).toLowerCase();
 
-    await loadKeys();
+    const text = [
+      key.id,
+      key.device_id,
+      key.duration_days,
+      key.skin_id
+    ].join(" ").toLowerCase();
 
-  }catch(error){
-    showMessage(
-      "generateMsg",
-      error.message||
-      "Could not generate key. Check your connection and function response.",
+    return text.includes(search) &&
+      (filter === "all" || status === filter);
+  });
+
+  if (!filtered.length) {
+    body.innerHTML =
+      '<tr><td colspan="6">No matching keys found.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = filtered.map(key => `
+    <tr>
+      <td>${escapeHTML(key.duration_days)} days</td>
+      <td>${escapeHTML(formatDate(key.created_at))}</td>
+      <td>${escapeHTML(formatDate(key.activated_at))}</td>
+      <td>${escapeHTML(formatDate(key.expires_at))}</td>
+      <td>${escapeHTML(key.device_id || "Not activated")}</td>
+      <td>${escapeHTML(keyStatus(key))}</td>
+    </tr>
+  `).join("");
+}
+
+function renderRevokeKeys() {
+  const body = $("revokeKeysBody");
+  if (!body) return;
+
+  if (!allKeys.length) {
+    body.innerHTML =
+      '<tr><td colspan="5">No keys available.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = allKeys.map(key => {
+    const status = keyStatus(key);
+    const canRevoke = !key.revoked_at;
+
+    return `
+      <tr>
+        <td>${escapeHTML(key.duration_days)} days</td>
+        <td>${escapeHTML(formatDate(key.created_at))}</td>
+        <td>${escapeHTML(status)}</td>
+        <td>${escapeHTML(key.device_id || "Not activated")}</td>
+        <td>
+          ${
+            canRevoke
+              ? `<button type="button"
+                   class="danger"
+                   data-revoke-id="${escapeHTML(key.id)}">
+                   Revoke
+                 </button>`
+              : "—"
+          }
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+$("revokeKeysBody").addEventListener("click", async event => {
+  const button = event.target.closest("[data-revoke-id]");
+  if (!button) return;
+
+  const keyId = button.dataset.revokeId;
+
+  if (!confirm("Are you sure you want to revoke this key?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Revoking...";
+
+  const { data, error } = await sb.functions.invoke("revoke-key", {
+    body: { keyId }
+  });
+
+  if (error || data?.success === false) {
+    notice(
+      "revokeMsg",
+      error?.message || data?.message || "Revocation failed.",
       "error"
     );
 
-  }finally{
-    btn.disabled=false;
+    button.disabled = false;
+    button.textContent = "Revoke";
+    return;
   }
-};
 
-/* COPY GENERATED KEY */
+  notice("revokeMsg", "Key revoked successfully.", "success");
 
-$("copyBtn").onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(
-      $("keyValue").textContent
-    );
+  await loadKeys();
+});
 
-    showMessage(
+$("refreshBtn").addEventListener("click", loadKeys);
+$("refreshRevokeBtn").addEventListener("click", loadKeys);
+
+$("keySearch").addEventListener("input", renderMyKeys);
+$("keyFilter").addEventListener("change", renderMyKeys);
+  
+async function loadSkins() {
+  const body = $("skinsBody");
+
+  if (body) {
+    body.innerHTML =
+      '<tr><td colspan="4">Loading skins...</td></tr>';
+  }
+
+  const { data, error } = await sb
+    .from("skins")
+    .select("id,name,game,description,is_active")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    notice("skinsMsg", error.message, "error");
+
+    if (body) {
+      body.innerHTML =
+        '<tr><td colspan="4">Could not load skins.</td></tr>';
+    }
+    return;
+  }
+
+  allSkins = data || [];
+
+  renderSkinCatalogue();
+  updateSkinOptions();
+
+  notice("skinsMsg", "Skin catalogue loaded.", "success");
+}
+
+function renderSkinCatalogue() {
+  const body = $("skinsBody");
+  if (!body) return;
+
+  if (!allSkins.length) {
+    body.innerHTML =
+      '<tr><td colspan="4">No skins found.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = allSkins.map(skin => `
+    <tr>
+      <td>${escapeHTML(skin.name)}</td>
+      <td>${escapeHTML(skin.game || "Not specified")}</td>
+      <td>${escapeHTML(skin.description || "—")}</td>
+      <td>${skin.is_active ? "Active" : "Inactive"}</td>
+    </tr>
+  `).join("");
+}
+
+function updateSkinOptions() {
+  const select = $("skin");
+  const game = $("game").value;
+
+  const previous = select.value;
+
+  const available = allSkins.filter(skin => {
+    if (!skin.is_active) return false;
+    if (!game) return false;
+
+    return String(skin.game || "").toLowerCase() ===
+      game.toLowerCase();
+  });
+
+  select.innerHTML =
+    '<option value="">Select a skin</option>';
+
+  available.forEach(skin => {
+    const option = document.createElement("option");
+    option.value = skin.id;
+    option.textContent = skin.name;
+    select.appendChild(option);
+  });
+
+  if (available.some(skin => String(skin.id) === previous)) {
+    select.value = previous;
+  }
+}
+
+$("game").addEventListener("change", updateSkinOptions);
+
+$("refreshSkinsBtn").addEventListener("click", loadSkins);
+
+$("generateBtn").addEventListener("click", async () => {
+  const durationDays = Number($("duration").value);
+  const game = $("game").value;
+  const skinId = $("skin").value;
+
+  if (!durationDays || durationDays < 1) {
+    notice("generateMsg", "Choose a valid duration.", "error");
+    return;
+  }
+
+  if (game && !skinId) {
+    notice(
       "generateMsg",
-      "Key copied successfully.",
-      "success"
+      "Select a skin for the chosen game.",
+      "error"
     );
+    return;
+  }
 
-  }catch(error){
-    showMessage(
+  const selectedSkin = allSkins.find(
+    skin => String(skin.id) === String(skinId)
+  );
+
+  if (game && (!selectedSkin || !selectedSkin.is_active)) {
+    notice(
       "generateMsg",
-      "Copy failed. Select and copy the key manually.",
+      "That skin is unavailable. Refresh the catalogue.",
+      "error"
+    );
+    return;
+  }
+
+  const payload = { durationDays };
+
+  if (skinId) {
+    payload.skinId = skinId;
+  }
+
+  $("generateBtn").disabled = true;
+  $("generateBtn").textContent = "Generating...";
+
+  $("generated").classList.add("hidden");
+
+  const { data, error } = await sb.functions.invoke(
+    "generate-key",
+    { body: payload }
+  );
+
+  $("generateBtn").disabled = false;
+  $("generateBtn").textContent = "Generate Key";
+
+  if (error) {
+    notice("generateMsg", error.message, "error");
+    return;
+  }
+
+  const result = data?.data || data || {};
+
+  if (result.success === false) {
+    notice(
+      "generateMsg",
+      result.message || "Key generation failed.",
+      "error"
+    );
+    return;
+  }
+
+  const newKey = result.key || result.activationKey;
+
+  if (!newKey) {
+    notice(
+      "generateMsg",
+      "The server did not return a key. Check the generate-key function response.",
+      "error"
+    );
+    return;
+  }
+
+  latestKey = newKey;
+
+  $("keyValue").textContent = latestKey;
+  $("generated").classList.remove("hidden");
+
+  notice(
+    "generateMsg",
+    "Activation key generated successfully.",
+    "success"
+  );
+
+  await loadKeys();
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  if (!latestKey) return;
+
+  try {
+    await navigator.clipboard.writeText(latestKey);
+    notice("generateMsg", "Key copied successfully.", "success");
+  } catch (error) {
+    notice(
+      "generateMsg",
+      "Automatic copy failed. Select and copy the key manually.",
       "error"
     );
   }
-};
+});
 
-/* AUTHENTICATION STATE */
+async function initializeDashboard() {
+  $("connectionStatus").textContent = "Checking connection...";
 
-sb.auth.onAuthStateChange(
-  async(_event,session)=>{
-    if(session){
-      hide("loginPanel");
-      show("dashboard");
+  try {
+    const { data, error } = await sb.auth.getSession();
 
-      $("adminEmail").textContent=
-        session.user.email||"Administrator";
-    }else{
-      show("loginPanel");
-      hide("dashboard");
-    }
+    if (error) throw error;
+
+    $("connectionStatus").textContent = "Supabase connected";
+
+    await showSession(data.session);
+  } catch (error) {
+    $("connectionStatus").textContent = "Connection error";
+
+    notice(
+      "loginMsg",
+      error.message || "Could not connect to Supabase.",
+      "error"
+    );
   }
-);
+}
 
-/* START APPLICATION */
-
-restoreSession();
-
+initializeDashboard();
 </script>
+
 </body>
 </html>
